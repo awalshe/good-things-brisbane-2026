@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Good Things 2026 — Brisbane Companion</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Official Good Things Festival 2026 Branding Palette */
+    .gtf-app {
+      --gtf-navy: #06071c;
+      --gtf-dark-blue: #184e6a;
+      --gtf-light-blue: #dfe7f9;
+      --gtf-yellow: #ffe84d;
+      --gtf-light-yellow: #fff697;
+      --gtf-pink: #ee4d9b;
+      --gtf-red: #f15652;
+      --gtf-orange: #fdc964;
+      --gtf-purple: #5e348d;
+      --gtf-radius: 15px;
+
+      background:
+        radial-gradient(circle at 12% 0%, rgba(238, 77, 155, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 6%, rgba(24, 78, 106, 0.35), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(94, 52, 141, 0.25), transparent 45%),
+        #06071c;
+      color: #ffffff;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    button, input { touch-action: manipulation; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .gtf-display {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+    }
+
+    /* Official Festival Rainbow Top Ribbon */
+    .gtf-brand-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #ffe84d 0%, #fdc964 22%, #f15652 46%, #ee4d9b 72%, #5e348d 100%);
+    }
+
+    /* Rich Stage-Tinted Band Cards (distinct, vibrant, high contrast) */
+    .s-card-1 { background: linear-gradient(135deg, rgba(255, 232, 77, 0.16) 0%, rgba(14, 18, 51, 0.94) 68%); border-color: rgba(255, 232, 77, 0.35); }
+    .s-card-2 { background: linear-gradient(135deg, rgba(238, 77, 155, 0.18) 0%, rgba(14, 18, 51, 0.94) 68%); border-color: rgba(238, 77, 155, 0.38); }
+    .s-card-3 { background: linear-gradient(135deg, rgba(241, 86, 82, 0.18) 0%, rgba(14, 18, 51, 0.94) 68%); border-color: rgba(241, 86, 82, 0.38); }
+    .s-card-4 { background: linear-gradient(135deg, rgba(24, 78, 106, 0.45) 0%, rgba(14, 18, 51, 0.94) 72%); border-color: rgba(56, 189, 248, 0.40); }
+    .s-card-5 { background: linear-gradient(135deg, rgba(94, 52, 141, 0.42) 0%, rgba(14, 18, 51, 0.94) 72%); border-color: rgba(168, 85, 247, 0.42); }
+
+    /* Must-see & Backup card boosts */
+    .picked-must { border-color: #ffe84d !important; box-shadow: 0 0 0 1px rgba(255, 232, 77, 0.45), 0 8px 20px -12px rgba(255, 232, 77, 0.55); }
+    .picked-backup { border-color: #ee4d9b !important; box-shadow: 0 0 0 1px rgba(238, 77, 155, 0.45), 0 8px 20px -12px rgba(238, 77, 155, 0.5); }
+    .picked-clash { border-color: #f15652 !important; box-shadow: 0 0 0 1px rgba(241, 86, 82, 0.65), 0 8px 22px -10px rgba(241, 86, 82, 0.65); }
+
+    /* Solid Stage Badges & Accent Bars */
+    .s-badge-1 { background: #ffe84d; color: #06071c; }
+    .s-badge-2 { background: #ee4d9b; color: #ffffff; }
+    .s-badge-3 { background: #f15652; color: #ffffff; }
+    .s-badge-4 { background: #184e6a; color: #fff697; border: 1px solid #38bdf8; }
+    .s-badge-5 { background: #5e348d; color: #fff697; border: 1px solid #b884ff; }
+
+    .s-bar-1 { background: #ffe84d; }
+    .s-bar-2 { background: #ee4d9b; }
+    .s-bar-3 { background: #f15652; }
+    .s-bar-4 { background: #38bdf8; }
+    .s-bar-5 { background: #a855f7; }
+
+    /* Range slider for split-set clash planner */
+    input[type="range"].gtf-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      width: 100%;
+      height: 28px;
+      cursor: pointer;
+    }
+    input[type="range"].gtf-range::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ee4d9b, #ffe84d);
+    }
+    input[type="range"].gtf-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #ffe84d;
+      border: 3px solid #06071c;
+      margin-top: -8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-pop { animation: slideUp 0.18s ease-out; }
+
+    @keyframes pulseStage {
+      0% { transform: scale(1); opacity: 0.75; }
+      75% { transform: scale(1.48); opacity: 0; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+    .stage-pulse { transform-box: fill-box; transform-origin: center; animation: pulseStage 2s infinite; }
+
+    .safe-pb { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#06071c] text-white antialiased">
+  <div class="gtf-app flex flex-col min-h-screen">
+
+    <!-- Vibrant Official Top Ribbon -->
+    <div class="gtf-brand-bar w-full shrink-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIM COLORFUL STICKY HEADER (LIVE BRISBANE AEST CLOCK ONLY)           -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-[#06071c]/92 backdrop-blur-md border-b border-[#ee4d9b]/25">
+      <div class="max-w-3xl mx-auto px-3.5 h-14 flex items-center justify-between gap-2">
+        <!-- Brand Lockup -->
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="gtf-display text-base sm:text-lg text-[#ffe84d] tracking-tight truncate">GOOD THINGS</span>
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-[#ee4d9b] text-white leading-none shrink-0">BNE</span>
+          <span class="hidden sm:inline px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#184e6a] text-[#fff697] leading-none shrink-0">SUN 6 DEC</span>
+        </div>
+
+        <!-- Live AEST Clock + Search + Menu -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="h-9 px-3 rounded-full bg-gradient-to-r from-[#184e6a]/80 to-[#5e348d]/80 border border-[#ffe84d]/40 flex items-center gap-1.5 text-xs font-mono font-bold text-[#fff697]">
+            <span class="w-2 h-2 rounded-full bg-[#ffe84d]"></span>
+            <span id="live-clock">--:--</span>
+            <span class="text-[10px] font-sans font-extrabold text-[#fdc964]">AEST</span>
+          </div>
+
+          <button id="search-btn" class="h-9 w-9 rounded-full bg-[#184e6a]/60 border border-[#38bdf8]/40 flex items-center justify-center text-[#fff697] active:scale-95" aria-label="Search bands">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+          </button>
+
+          <button id="menu-btn" class="h-9 w-9 rounded-full bg-[#5e348d]/70 border border-[#ee4d9b]/50 flex items-center justify-center text-[#ffe84d] active:scale-95" aria-label="Presets & Export">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Search Drawer -->
+      <div id="search-drawer" class="hidden border-t border-[#ee4d9b]/25 bg-[#0d1136]">
+        <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center gap-2">
+          <input id="search-input" type="search" placeholder="Search artist..." class="flex-1 h-10 px-3.5 rounded-xl bg-[#06071c] border border-[#ffe84d]/40 text-sm text-white placeholder-[#dfe7f9]/50 focus:outline-none focus:border-[#ffe84d]" />
+          <button id="search-clear" class="h-10 px-3.5 rounded-xl bg-[#ee4d9b] text-xs font-black text-white">Done</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN 1D VERTICAL CONTENT                                              -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-3.5 pt-3 pb-24 space-y-3.5">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: SET TIMES                                                    -->
+      <!-- =================================================================== -->
+      <section id="tab-times" class="space-y-3">
+        <!-- Colorful Stage Filter Row -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-sf="all" class="sf-btn shrink-0 h-9 px-3.5 rounded-full text-xs font-black transition-all">ALL</button>
+          <button data-sf="1" class="sf-btn shrink-0 h-9 px-3 rounded-full text-xs font-black transition-all flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full s-bar-1"></span>S1</button>
+          <button data-sf="2" class="sf-btn shrink-0 h-9 px-3 rounded-full text-xs font-black transition-all flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full s-bar-2"></span>S2</button>
+          <button data-sf="3" class="sf-btn shrink-0 h-9 px-3 rounded-full text-xs font-black transition-all flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full s-bar-3"></span>S3</button>
+          <button data-sf="4" class="sf-btn shrink-0 h-9 px-3 rounded-full text-xs font-black transition-all flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full s-bar-4"></span>S4</button>
+          <button data-sf="5" class="sf-btn shrink-0 h-9 px-3 rounded-full text-xs font-black transition-all flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full s-bar-5"></span>S5</button>
+          <button data-sf="mine" class="sf-btn shrink-0 h-9 px-3 rounded-full text-xs font-black transition-all">★ MINE</button>
+        </div>
+
+        <!-- Hour Jump Strip -->
+        <div id="hour-strip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+        <!-- Stage-Tinted Band Cards -->
+        <div id="times-list" class="space-y-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: MY LINEUP                                                    -->
+      <!-- =================================================================== -->
+      <section id="tab-mine" class="hidden space-y-4">
+        <div id="now-banner"></div>
+        <div id="mine-header" class="flex items-center justify-between px-0.5"></div>
+        <div id="mine-list" class="space-y-3"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: STAGES & BRISBANE SHOWGROUNDS MAP                            -->
+      <!-- =================================================================== -->
+      <section id="tab-map" class="hidden space-y-3.5">
+        <div class="rounded-[15px] bg-gradient-to-b from-[#131942] to-[#0b0e29] border border-[#ee4d9b]/35 p-3">
+          <div class="flex items-center justify-between px-1 mb-2">
+            <span class="gtf-display text-xs text-[#ffe84d] tracking-wider">BRISBANE SHOWGROUNDS</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#ee4d9b]/20 text-[#ee4d9b] text-[11px] font-black">TAP STAGE</span>
+          </div>
+          <svg id="venue-svg" viewBox="0 0 380 260" class="w-full h-auto select-none"></svg>
+        </div>
+
+        <div id="map-stage-card" class="rounded-[15px] bg-[#0e1233] border border-white/15 p-3.5 space-y-2.5"></div>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- COLORFUL 3-TAB MOBILE BOTTOM NAVIGATION                               -->
+    <!-- ===================================================================== -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-[#06071c]/95 backdrop-blur-md border-t border-[#ffe84d]/25 safe-pb">
+      <div class="max-w-3xl mx-auto grid grid-cols-3 h-16">
+        <button data-tab="times" class="bnav-btn flex flex-col items-center justify-center gap-1 py-2 text-xs font-black transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>SET TIMES</span>
+        </button>
+        <button data-tab="mine" class="bnav-btn flex flex-col items-center justify-center gap-1 py-2 text-xs font-black transition-colors relative">
+          <div class="relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8L6.7 19.4l1-6L3.4 9.2l6-.8L12 3z"/></svg>
+            <span id="mine-badge" class="hidden absolute -top-1.5 -right-3.5 px-1.5 rounded-full text-[10px] font-black leading-tight">0</span>
+          </div>
+          <span>MY LINEUP</span>
+        </button>
+        <button data-tab="map" class="bnav-btn flex flex-col items-center justify-center gap-1 py-2 text-xs font-black transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.5-6-10a6 6 0 1112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          <span>STAGES</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- BAND & OVERLAPPING ALTERNATIVES BOTTOM SHEET                          -->
+    <!-- ===================================================================== -->
+    <div id="band-sheet" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+      <div id="band-sheet-bg" class="absolute inset-0 bg-black/75"></div>
+      <div class="sheet-pop relative w-full max-w-md bg-gradient-to-b from-[#151a48] to-[#0a0c26] border-t-2 sm:border-2 border-[#ffe84d]/45 rounded-t-[20px] sm:rounded-[20px] p-5 pb-7 sm:pb-5 space-y-4 max-h-[85vh] overflow-y-auto">
+        <div class="w-10 h-1 rounded-full bg-[#ffe84d]/50 mx-auto sm:hidden -mt-1"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span id="bs-stage" class="px-2.5 py-0.5 rounded-full text-xs font-black"></span>
+              <span id="bs-tag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-black bg-[#fdc964]/25 text-[#fdc964]"></span>
+            </div>
+            <h2 id="bs-name" class="gtf-display text-2xl text-white"></h2>
+            <div id="bs-time" class="text-xs font-mono font-bold text-[#fff697] mt-1"></div>
+          </div>
+          <button id="bs-close" class="h-9 w-9 rounded-full bg-[#5e348d] text-white font-bold flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <!-- 3 Clear Preference Patch Buttons -->
+        <div class="grid grid-cols-3 gap-2">
+          <button data-set="must" class="bs-pref h-12 rounded-xl text-xs font-black transition-all">★ MUST-SEE</button>
+          <button data-set="backup" class="bs-pref h-12 rounded-xl text-xs font-black transition-all">☆ BACKUP</button>
+          <button data-set="none" class="bs-pref h-12 rounded-xl text-xs font-black transition-all">SKIP</button>
+        </div>
+
+        <!-- Same-Time Alternatives -->
+        <div class="space-y-2 pt-2 border-t border-white/15">
+          <div class="text-xs font-black uppercase tracking-wider text-[#fdc964]">Playing at the same time</div>
+          <div id="bs-alts" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PRESETS & SHARE SHEET                                                 -->
+    <!-- ===================================================================== -->
+    <div id="menu-sheet" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+      <div id="menu-sheet-bg" class="absolute inset-0 bg-black/75"></div>
+      <div class="sheet-pop relative w-full max-w-md bg-gradient-to-b from-[#151a48] to-[#0a0c26] border-t-2 sm:border-2 border-[#ee4d9b]/50 rounded-t-[20px] sm:rounded-[20px] p-5 pb-7 sm:pb-5 space-y-4">
+        <div class="w-10 h-1 rounded-full bg-[#ee4d9b]/60 mx-auto sm:hidden -mt-1"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="gtf-display text-lg text-[#ffe84d]">QUICK PRESETS &amp; SHARE</h3>
+          <button id="menu-close" class="h-9 w-9 rounded-full bg-[#5e348d] text-white font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button data-preset="heavy" class="preset-btn h-12 px-3 rounded-xl bg-gradient-to-r from-[#5e348d] to-[#184e6a] border border-white/15 text-xs font-black text-white text-left">🤘 Heavy / Metal</button>
+          <button data-preset="punk" class="preset-btn h-12 px-3 rounded-xl bg-gradient-to-r from-[#ee4d9b] to-[#f15652] border border-white/15 text-xs font-black text-white text-left">⚡ Punk / Pop-Punk</button>
+          <button data-preset="classics" class="preset-btn h-12 px-3 rounded-xl bg-gradient-to-r from-[#fdc964] to-[#ffe84d] text-xs font-black text-[#06071c] text-left">🔥 90s / 00s Hits</button>
+          <button data-preset="clear" class="preset-btn h-12 px-3 rounded-xl bg-[#06071c] border border-[#f15652]/60 text-xs font-black text-[#f15652] text-left">✕ Clear Lineup</button>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-white/15">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-[#fdc964]">Copy Schedule</span>
+            <button id="copy-btn" class="h-8 px-4 rounded-full bg-[#ffe84d] text-[#06071c] text-xs font-black">COPY</button>
+          </div>
+          <textarea id="export-box" rows="6" readonly class="w-full p-3 rounded-xl bg-[#06071c] border border-white/15 text-xs font-mono text-[#dfe7f9]"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GOOD THINGS BRISBANE 2026 DATA (Sun 6 Dec • Brisbane Showgrounds)
+    // =========================================================================
+    const STAGES = [
+      { id: 1, name: 'Stage 1', area: 'Main Arena', hex: '#ffe84d', text: '#06071c', x: 82, y: 74 },
+      { id: 2, name: 'Stage 2', area: 'Main Arena', hex: '#ee4d9b', text: '#ffffff', x: 168, y: 74 },
+      { id: 3, name: 'Stage 3', area: 'Punk Bowl', hex: '#f15652', text: '#ffffff', x: 282, y: 104 },
+      { id: 4, name: 'Stage 4', area: 'Post-HC', hex: '#38bdf8', text: '#06071c', x: 308, y: 186 },
+      { id: 5, name: 'Stage 5', area: 'Discovery', hex: '#a855f7', text: '#ffffff', x: 184, y: 206 }
+    ];
+
+    const WALKS = { '1-2': 1, '1-3': 6, '1-4': 7, '1-5': 6, '2-3': 5, '2-4': 6, '2-5': 5, '3-4': 2, '3-5': 4, '4-5': 4 };
+    const walkMin = (a, b) => a === b ? 0 : (WALKS[a < b ? `${a}-${b}` : `${b}-${a}`] || 5);
+
+    const ACTS = [
+      { id: 'kami-kehoe', name: 'Kami Kehoe', stage: 1, start: '12:10', end: '12:45', tag: '' },
+      { id: 'vianova', name: 'Vianova', stage: 4, start: '12:20', end: '12:50', tag: '' },
+      { id: 'slowly-slowly', name: 'Slowly Slowly', stage: 2, start: '12:45', end: '13:25', tag: '' },
+      { id: 'botb', name: 'Battle of the Bands', stage: 5, start: '12:45', end: '13:10', tag: 'LOCAL' },
+      { id: 'house-of-protection', name: 'House of Protection', stage: 3, start: '12:50', end: '13:30', tag: '' },
+
+      { id: 'pod', name: 'P.O.D.', stage: 1, start: '13:25', end: '14:10', tag: '' },
+      { id: 'the-home-team', name: 'The Home Team', stage: 4, start: '13:30', end: '14:10', tag: '' },
+      { id: 'diamond-construct', name: 'Diamond Construct', stage: 5, start: '13:30', end: '14:00', tag: 'BNE ONLY' },
+
+      { id: 'neck-deep', name: 'Neck Deep', stage: 2, start: '14:10', end: '14:55', tag: 'EXCL' },
+      { id: 'all-them-witches', name: 'All Them Witches', stage: 3, start: '14:10', end: '14:50', tag: '' },
+      { id: 'future-palace', name: 'Future Palace', stage: 5, start: '14:20', end: '14:50', tag: '' },
+      { id: 'choirboys', name: 'Choirboys', stage: 4, start: '14:50', end: '15:25', tag: '' },
+      { id: 'bilmuri', name: 'Bilmuri', stage: 1, start: '14:55', end: '15:40', tag: 'AU EXCL' },
+
+      { id: 'voice-of-baceprot', name: 'Voice of Baceprot', stage: 5, start: '15:10', end: '15:40', tag: 'EXCL' },
+      { id: 'tdwp', name: 'The Devil Wears Prada', stage: 3, start: '15:30', end: '16:15', tag: '' },
+      { id: 'grinspoon', name: 'Grinspoon', stage: 2, start: '15:40', end: '16:30', tag: '' },
+
+      { id: 'ivri', name: 'IVRI', stage: 5, start: '16:00', end: '16:30', tag: '' },
+      { id: 'ministry', name: 'Ministry', stage: 4, start: '16:15', end: '17:00', tag: 'FAREWELL' },
+      { id: 'aar', name: 'The All-American Rejects', stage: 1, start: '16:30', end: '17:30', tag: '' },
+      { id: 'locked-shut', name: 'Locked Shut', stage: 5, start: '16:50', end: '17:20', tag: '' },
+
+      { id: 'chad-gray', name: 'Chad Gray', stage: 3, start: '17:00', end: '17:45', tag: 'EXCL' },
+      { id: 'polaris', name: 'Polaris', stage: 2, start: '17:30', end: '18:30', tag: '' },
+      { id: 'mxpx', name: 'MxPx', stage: 4, start: '17:45', end: '18:30', tag: 'EXCL' },
+      { id: 'lolo', name: 'LØLØ', stage: 5, start: '17:50', end: '18:20', tag: '' },
+
+      { id: 'spiritbox', name: 'Spiritbox', stage: 1, start: '18:30', end: '19:30', tag: 'EXCL' },
+      { id: 'millencolin', name: 'Millencolin', stage: 3, start: '18:30', end: '19:30', tag: 'TIVOLI 8/12' },
+      { id: 'headwreck', name: 'Headwreck', stage: 5, start: '18:40', end: '19:20', tag: 'BNE LOCAL' },
+
+      { id: 'simple-plan', name: 'Simple Plan', stage: 2, start: '19:30', end: '20:30', tag: 'EXCL' },
+      { id: 'alexisonfire', name: 'Alexisonfire', stage: 4, start: '19:30', end: '20:30', tag: 'CRISIS • EXCL' },
+      { id: 'speed', name: 'Speed', stage: 5, start: '19:40', end: '20:25', tag: '' },
+
+      { id: 'limp-bizkit', name: 'Limp Bizkit', stage: 1, start: '20:30', end: '22:00', tag: 'EXCL' },
+      { id: 'bad-religion', name: 'Bad Religion', stage: 3, start: '20:30', end: '21:30', tag: 'EXCL' },
+      { id: 'the-black-queen', name: 'The Black Queen', stage: 5, start: '20:45', end: '21:30', tag: '10TH ANNIV' }
+    ];
+
+    const PRESETS = {
+      heavy: { 'house-of-protection': 'must', 'diamond-construct': 'must', 'tdwp': 'must', 'ministry': 'backup', 'polaris': 'must', 'spiritbox': 'must', 'alexisonfire': 'must', 'speed': 'backup', 'limp-bizkit': 'must' },
+      punk: { 'slowly-slowly': 'must', 'neck-deep': 'must', 'aar': 'must', 'mxpx': 'must', 'millencolin': 'must', 'simple-plan': 'must', 'bad-religion': 'must' },
+      classics: { 'pod': 'must', 'grinspoon': 'must', 'ministry': 'must', 'chad-gray': 'must', 'millencolin': 'backup', 'simple-plan': 'must', 'limp-bizkit': 'must', 'bad-religion': 'backup' }
+    };
+
+    // =========================================================================
+    // 2. STATE (CLEAN SLATE — ZERO DEFAULT PICKS, LIVE AEST CLOCK ONLY)
+    // =========================================================================
+    const STORE_KEY = 'gtf_bne_2026_v4';
+    const loadStore = () => {
+      try { const r = localStorage.getItem(STORE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+      return { prefs: {}, splits: {} };
+    };
+
+    const init = loadStore();
+    const state = {
+      prefs: init.prefs || {},
+      splits: init.splits || {},
+      tab: 'times',
+      stageFilter: 'all',
+      search: '',
+      mapStage: 1,
+      sheetId: null,
+      openSplitKey: null
+    };
+
+    const save = () => {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ prefs: state.prefs, splits: state.splits })); } catch (e) {}
+    };
+
+    const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const fmtHour = (h) => h === 12 ? '12PM' : `${h - 12}PM`;
+    const overlaps = (a, b) => toMin(a.start) < toMin(b.end) && toMin(b.start) < toMin(a.end);
+
+    function nowBrisbane() {
+      const d = new Date();
+      const b = new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 10 * 3600000);
+      return {
+        mins: b.getHours() * 60 + b.getMinutes(),
+        str: `${String(b.getHours()).padStart(2, '0')}:${String(b.getMinutes()).padStart(2, '0')}`,
+        isFestDay: b.getFullYear() === 2026 && b.getMonth() === 11 && b.getDate() === 6
+      };
+    }
+
+    function myActs() {
+      return ACTS.filter(a => state.prefs[a.id] === 'must' || state.prefs[a.id] === 'backup')
+        .sort((a, b) => toMin(a.start) - toMin(b.start) || a.stage - b.stage);
+    }
+
+    function clashPairs() {
+      const list = myActs();
+      const out = [];
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          if (overlaps(list[i], list[j])) out.push({ a: list[i], b: list[j], key: [list[i].id, list[j].id].sort().join('__') });
+        }
+      }
+      return out;
+    }
+
+    function clashSet() {
+      const s = new Set();
+      clashPairs().forEach(p => { s.add(p.a.id); s.add(p.b.id); });
+      return s;
+    }
+
+    function setPref(id, val) {
+      if (val === 'none') delete state.prefs[id];
+      else state.prefs[id] = val;
+      save();
+      render();
+    }
+
+    function toggleMust(id) {
+      if (state.prefs[id] === 'must') delete state.prefs[id];
+      else state.prefs[id] = 'must';
+      save();
+      render();
+    }
+
+    // =========================================================================
+    // 3. TAB 1: SET TIMES (COLORFUL STAGE-TINTED 1D CARDS)
+    // =========================================================================
+    function renderTimes() {
+      const clashes = clashSet();
+      const bne = nowBrisbane();
+      const q = state.search.trim().toLowerCase();
+
+      // Colorful filter pills
+      document.querySelectorAll('.sf-btn').forEach(btn => {
+        const sf = btn.dataset.sf;
+        const active = sf === state.stageFilter;
+        let style = 'sf-btn shrink-0 h-9 px-3.5 rounded-full text-xs font-black transition-all flex items-center gap-1.5 ';
+        if (active) {
+          if (sf === '1') style += 'bg-[#ffe84d] text-[#06071c] shadow-sm';
+          else if (sf === '2') style += 'bg-[#ee4d9b] text-white shadow-sm';
+          else if (sf === '3') style += 'bg-[#f15652] text-white shadow-sm';
+          else if (sf === '4') style += 'bg-[#38bdf8] text-[#06071c] shadow-sm';
+          else if (sf === '5') style += 'bg-[#a855f7] text-white shadow-sm';
+          else if (sf === 'mine') style += 'bg-gradient-to-r from-[#ffe84d] to-[#fdc964] text-[#06071c] shadow-sm';
+          else style += 'bg-[#ffe84d] text-[#06071c] shadow-sm';
+        } else {
+          style += 'bg-[#12163b] border border-white/15 text-[#dfe7f9]';
+        }
+        btn.className = style;
+      });
+
+      const list = ACTS.filter(a => {
+        if (q && !a.name.toLowerCase().includes(q)) return false;
+        if (state.stageFilter === 'mine') return Boolean(state.prefs[a.id]);
+        if (state.stageFilter !== 'all') return String(a.stage) === state.stageFilter;
+        return true;
+      }).sort((a, b) => toMin(a.start) - toMin(b.start) || a.stage - b.stage);
+
+      const hours = [...new Set(list.map(a => Math.floor(toMin(a.start) / 60)))];
+      const strip = document.getElementById('hour-strip');
+      strip.innerHTML = hours.map(h => `
+        <button data-hour="${h}" class="hr-jump shrink-0 h-8 px-3 rounded-lg bg-[#12163b] border border-[#ee4d9b]/30 text-xs font-mono font-bold text-[#fff697] active:bg-[#ee4d9b] active:text-white">
+          ${fmtHour(h)}
+        </button>
+      `).join('');
+      strip.querySelectorAll('.hr-jump').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById(`hr-${b.dataset.hour}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      const container = document.getElementById('times-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center rounded-[15px] bg-[#12163b] border border-[#ee4d9b]/30 text-sm font-bold text-[#dfe7f9]">${
+          state.stageFilter === 'mine' ? 'No bands starred yet — tap ★ on any act!' : 'No acts match your search.'
+        }</div>`;
+        return;
+      }
+
+      let html = '';
+      hours.forEach(h => {
+        const items = list.filter(a => Math.floor(toMin(a.start) / 60) === h);
+        html += `
+          <div id="hr-${h}" class="scroll-mt-16 space-y-2">
+            <div class="flex items-center gap-2.5 px-0.5">
+              <span class="gtf-display text-xs px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#ffe84d] to-[#fdc964] text-[#06071c] tracking-wider">${fmtHour(h)}</span>
+              <div class="flex-1 h-[2px] rounded-full bg-gradient-to-r from-[#ee4d9b]/50 via-[#5e348d]/40 to-transparent"></div>
+            </div>
+            <div class="space-y-2">
+              ${items.map(a => {
+                const pref = state.prefs[a.id] || 'none';
+                const isClash = clashes.has(a.id);
+                const isLive = bne.isFestDay && toMin(a.start) <= bne.mins && bne.mins < toMin(a.end);
+                const pickClass = isClash ? 'picked-clash' : pref === 'must' ? 'picked-must' : pref === 'backup' ? 'picked-backup' : '';
+
+                return `
+                  <div class="s-card-${a.stage} ${pickClass} rounded-[15px] border overflow-hidden flex items-stretch transition-all">
+                    <div class="w-2 shrink-0 s-bar-${a.stage}"></div>
+
+                    <button data-band="${a.id}" class="band-row flex-1 min-w-0 px-3 py-3 text-left flex items-center gap-3 active:bg-white/5">
+                      <div class="w-14 shrink-0 flex flex-col items-start gap-1">
+                        <span class="font-mono text-xs font-black tabular-nums text-[#fff697] leading-none">${a.start}</span>
+                        <span class="s-badge-${a.stage} px-1.5 py-0.5 rounded text-[10px] font-black leading-none">STAGE ${a.stage}</span>
+                      </div>
+
+                      <div class="flex-1 min-w-0">
+                        <div class="gtf-display text-base sm:text-lg text-white truncate">${a.name}</div>
+                        <div class="flex items-center gap-1.5 mt-1 text-[11px] font-mono text-[#dfe7f9]/80">
+                          <span>${a.start}–${a.end}</span>
+                          ${isLive ? `<span class="px-1.5 py-0 rounded bg-[#ffe84d] text-[#06071c] font-sans font-black text-[10px]">LIVE</span>` : ''}
+                          ${isClash ? `<span class="px-1.5 py-0 rounded bg-[#f15652] text-white font-sans font-black text-[10px]">CLASH</span>` : ''}
+                          ${!isClash && a.tag ? `<span class="px-1.5 py-0 rounded bg-[#fdc964]/20 text-[#fdc964] font-sans font-extrabold text-[10px]">${a.tag}</span>` : ''}
+                        </div>
+                      </div>
+                    </button>
+
+                    <button data-star="${a.id}" class="star-toggle w-14 shrink-0 border-l border-white/10 flex flex-col items-center justify-center active:scale-90 transition-transform ${
+                      pref === 'must' ? 'bg-[#ffe84d] text-[#06071c]'
+                      : pref === 'backup' ? 'bg-[#ee4d9b] text-white'
+                      : 'bg-white/[0.03] text-[#dfe7f9]/45'
+                    }" aria-label="Star ${a.name}">
+                      <span class="text-xl leading-none">${pref === 'backup' ? '☆' : '★'}</span>
+                      ${pref === 'backup' ? `<span class="text-[9px] font-black uppercase mt-0.5">ALT</span>` : ''}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('.band-row').forEach(b => b.addEventListener('click', () => openBandSheet(b.dataset.band)));
+      container.querySelectorAll('.star-toggle').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); toggleMust(b.dataset.star); }));
+    }
+
+    // =========================================================================
+    // 4. TAB 2: MY LINEUP
+    // =========================================================================
+    function renderMine() {
+      const bne = nowBrisbane();
+      const list = myActs();
+      const pairs = clashPairs();
+
+      // Live Festival-Day Now / Next Banner
+      const banner = document.getElementById('now-banner');
+      if (bne.isFestDay && list.length > 0) {
+        const nowPlaying = list.filter(a => toMin(a.start) <= bne.mins && bne.mins < toMin(a.end));
+        const upNext = list.find(a => toMin(a.start) > bne.mins);
+        if (nowPlaying.length > 0) {
+          const main = nowPlaying.find(a => state.prefs[a.id] === 'must') || nowPlaying[0];
+          const pct = Math.min(100, Math.max(0, Math.round(((bne.mins - toMin(main.start)) / (toMin(main.end) - toMin(main.start))) * 100)));
+          banner.innerHTML = `
+            <div class="rounded-[15px] bg-gradient-to-br from-[#ee4d9b]/35 via-[#5e348d]/45 to-[#184e6a]/55 border-2 border-[#ffe84d] p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#ffe84d] text-[#06071c] text-[11px] font-black uppercase">ON NOW • STAGE ${main.stage}</span>
+                <span class="font-mono text-xs font-black text-[#fff697]">${toMin(main.end) - bne.mins}m left</span>
+              </div>
+              <div class="gtf-display text-2xl text-white truncate">${main.name}</div>
+              <div class="h-2 w-full rounded-full bg-[#06071c]/70 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-[#ffe84d] to-[#ee4d9b]" style="width:${pct}%"></div>
+              </div>
+              ${upNext ? `<div class="text-xs text-[#fff697]">Next: <strong class="text-white">${upNext.name}</strong> (${upNext.start} • S${upNext.stage})</div>` : ''}
+            </div>
+          `;
+        } else if (upNext) {
+          banner.innerHTML = `
+            <div class="rounded-[15px] bg-gradient-to-r from-[#184e6a]/70 to-[#5e348d]/70 border border-[#ffe84d]/50 p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] font-black uppercase tracking-wider text-[#ffe84d]">UP NEXT • IN ${toMin(upNext.start) - bne.mins}M</div>
+                <div class="gtf-display text-xl text-white truncate mt-0.5">${upNext.name}</div>
+                <div class="text-xs font-mono text-[#dfe7f9] mt-0.5">${upNext.start}–${upNext.end}</div>
+              </div>
+              <span class="s-badge-${upNext.stage} px-2.5 py-1 rounded-lg text-xs font-black shrink-0">STAGE ${upNext.stage}</span>
+            </div>
+          `;
+        } else {
+          banner.innerHTML = '';
+        }
+      } else {
+        banner.innerHTML = '';
+      }
+
+      document.getElementById('mine-header').innerHTML = `
+        <span class="gtf-display text-sm text-[#ffe84d]">${list.length} ACT${list.length === 1 ? '' : 'S'} PATCHED</span>
+        ${list.length === 0 ? '' : pairs.length > 0
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-[#f15652] text-white text-xs font-black">${pairs.length} CLASH${pairs.length > 1 ? 'ES' : ''}</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-[#184e6a] text-[#ffe84d] text-xs font-black">✓ CLEAR ROUTE</span>`}
+      `;
+
+      const mineEl = document.getElementById('mine-list');
+      if (list.length === 0) {
+        mineEl.innerHTML = `
+          <div class="rounded-[15px] bg-gradient-to-br from-[#5e348d]/40 via-[#12163b] to-[#184e6a]/40 border border-[#ee4d9b]/45 p-7 text-center space-y-4">
+            <div class="gtf-display text-xl text-[#ffe84d]">YOUR LINEUP IS EMPTY</div>
+            <p class="text-xs text-[#dfe7f9]/85">Tap ★ on bands in Set Times, or kick off with a vibe:</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="go-times-btn" class="h-10 px-4 rounded-full bg-[#ffe84d] text-[#06071c] text-xs font-black">BROWSE SET TIMES</button>
+              <button data-qp="heavy" class="qp-btn h-10 px-4 rounded-full bg-[#5e348d] text-white text-xs font-black">🤘 Heavy</button>
+              <button data-qp="punk" class="qp-btn h-10 px-4 rounded-full bg-[#ee4d9b] text-white text-xs font-black">⚡ Punk</button>
+              <button data-qp="classics" class="qp-btn h-10 px-4 rounded-full bg-[#fdc964] text-[#06071c] text-xs font-black">🔥 Classics</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('go-times-btn').addEventListener('click', () => { state.tab = 'times'; render(); });
+        mineEl.querySelectorAll('.qp-btn').forEach(b => b.addEventListener('click', () => {
+          state.prefs = { ...PRESETS[b.dataset.qp] };
+          save();
+          render();
+        }));
+        return;
+      }
+
+      const clusters = [];
+      list.forEach(a => {
+        const last = clusters[clusters.length - 1];
+        if (last && toMin(a.start) < last.maxEnd) {
+          last.acts.push(a);
+          last.maxEnd = Math.max(last.maxEnd, toMin(a.end));
+        } else {
+          clusters.push({ acts: [a], minStart: toMin(a.start), maxEnd: toMin(a.end) });
+        }
+      });
+
+      let html = '';
+      clusters.forEach((cl, idx) => {
+        if (idx > 0) {
+          const prev = clusters[idx - 1];
+          const gapStart = prev.maxEnd;
+          const gapEnd = cl.minStart;
+          const gap = gapEnd - gapStart;
+          const sA = prev.acts[prev.acts.length - 1].stage;
+          const sB = cl.acts[0].stage;
+          const w = walkMin(sA, sB);
+
+          if (gap >= 25) {
+            const fillers = ACTS.filter(x => !state.prefs[x.id] && toMin(x.end) > gapStart + 10 && toMin(x.start) < gapEnd - 10).slice(0, 3);
+            html += `
+              <div class="ml-4 pl-4 border-l-2 border-dashed border-[#ee4d9b]/45 py-1.5 space-y-1.5">
+                <div class="text-xs font-bold text-[#fdc964]">${gap}m break${w ? ` • ${w}m walk S${sA}→S${sB}` : ''}</div>
+                ${fillers.length ? `
+                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    ${fillers.map(f => `
+                      <button data-add-alt="${f.id}" class="add-alt shrink-0 h-8 px-3 rounded-full bg-[#151b45] border border-white/20 text-xs font-bold text-white flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full s-bar-${f.stage}"></span>+ ${f.name}
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          } else {
+            html += `<div class="ml-4 pl-4 border-l-2 border-[#ffe84d]/50 py-1 text-xs font-bold text-[#fff697]">${w === 0 ? `Stay at Stage ${sB}` : `${w}m walk • Stage ${sA} → Stage ${sB}`}</div>`;
+          }
+        }
+
+        if (cl.acts.length === 1) {
+          const a = cl.acts[0];
+          const isMust = state.prefs[a.id] === 'must';
+          html += `
+            <button data-band="${a.id}" class="mine-row s-card-${a.stage} ${isMust ? 'picked-must' : 'picked-backup'} w-full text-left rounded-[15px] border overflow-hidden flex items-stretch active:bg-white/5">
+              <div class="w-2 shrink-0 s-bar-${a.stage}"></div>
+              <div class="flex-1 min-w-0 px-3.5 py-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-black text-[#fff697]">${a.start}–${a.end}</span>
+                    <span class="s-badge-${a.stage} px-1.5 py-0.5 rounded text-[10px] font-black leading-none">STAGE ${a.stage}</span>
+                  </div>
+                  <div class="gtf-display text-lg text-white truncate mt-1">${isMust ? '★ ' : '☆ '}${a.name}</div>
+                </div>
+                <span class="text-[#ffe84d] text-lg font-black">›</span>
+              </div>
+            </button>
+          `;
+        } else {
+          const a = cl.acts[0];
+          const b = cl.acts[1];
+          const key = [a.id, b.id].sort().join('__');
+          const ovStart = Math.max(toMin(a.start), toMin(b.start));
+          const ovEnd = Math.min(toMin(a.end), toMin(b.end));
+          const savedSplit = state.splits[key];
+          const splitM = savedSplit ? savedSplit.splitMin : Math.round((ovStart + ovEnd) / 2 / 5) * 5;
+          const firstAct = savedSplit && savedSplit.firstId === b.id ? b : a;
+          const secondAct = firstAct.id === a.id ? b : a;
+          const showSplitter = state.openSplitKey === key;
+
+          html += `
+            <div class="clash-box rounded-[15px] bg-gradient-to-br from-[#f15652]/25 via-[#181036] to-[#ee4d9b]/25 border-2 border-[#f15652] p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#f15652] to-[#ee4d9b] text-white text-[11px] font-black uppercase">CLASH • ${Math.max(0, ovEnd - ovStart)}M OVERLAP</span>
+                <span class="text-xs font-mono font-bold text-[#fff697]">${walkMin(a.stage, b.stage)}m walk</span>
+              </div>
+
+              <div class="space-y-2">
+                ${cl.acts.map(act => `
+                  <div class="s-card-${act.stage} rounded-xl border p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="s-badge-${act.stage} px-1.5 py-0.5 rounded text-[10px] font-black leading-none">S${act.stage}</span>
+                        <span class="font-mono text-xs text-[#fff697]">${act.start}–${act.end}</span>
+                      </div>
+                      <div class="gtf-display text-base text-white truncate mt-1">${act.name}</div>
+                    </div>
+                    <button data-keep="${act.id}" data-drops="${cl.acts.filter(x => x.id !== act.id).map(x => x.id).join(',')}" class="keep-btn shrink-0 h-9 px-3.5 rounded-lg bg-[#ffe84d] text-[#06071c] text-xs font-black">PICK</button>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${savedSplit ? `
+                <div class="px-3 py-2 rounded-xl bg-[#184e6a]/70 border border-[#38bdf8]/50 text-xs font-bold text-white">
+                  Split: <span class="text-[#ffe84d]">${firstAct.name}</span> → <span class="text-[#ee4d9b]">${secondAct.name}</span> at <span class="font-mono">${fmt(splitM)}</span>
+                </div>
+              ` : ''}
+
+              <button data-toggle-split="${key}" class="toggle-split-btn w-full h-9 rounded-xl bg-[#06071c]/80 border border-[#ee4d9b]/45 text-xs font-black text-[#fff697]">
+                ${showSplitter ? 'Hide Split Planner' : 'Split Both Sets Instead'}
+              </button>
+
+              ${showSplitter ? `
+                <div class="p-3 rounded-xl bg-[#06071c] border border-white/15 space-y-2">
+                  <div class="flex items-center justify-between text-xs font-bold">
+                    <span>Switch at <span class="split-val font-mono text-[#ffe84d]">${fmt(splitM)}</span></span>
+                    <button data-swap-key="${key}" data-next-first="${secondAct.id}" data-split-m="${splitM}" class="swap-order px-2.5 py-1 rounded-lg bg-[#ee4d9b] text-white text-xs font-black">Swap</button>
+                  </div>
+                  <input type="range" min="${ovStart + 5}" max="${Math.max(ovStart + 5, ovEnd - 5)}" step="5" value="${splitM}" data-split-range="${key}" data-first="${firstAct.id}" class="gtf-range" />
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+      });
+
+      mineEl.innerHTML = html;
+
+      mineEl.querySelectorAll('.mine-row').forEach(b => b.addEventListener('click', () => openBandSheet(b.dataset.band)));
+      mineEl.querySelectorAll('.add-alt').forEach(b => b.addEventListener('click', () => setPref(b.dataset.addAlt, 'backup')));
+      mineEl.querySelectorAll('.keep-btn').forEach(b => b.addEventListener('click', () => {
+        setPref(b.dataset.keep, 'must');
+        b.dataset.drops.split(',').forEach(d => { if (d) setPref(d, 'none'); });
+      }));
+      mineEl.querySelectorAll('.toggle-split-btn').forEach(b => b.addEventListener('click', () => {
+        state.openSplitKey = state.openSplitKey === b.dataset.toggleSplit ? null : b.dataset.toggleSplit;
+        renderMine();
+      }));
+      mineEl.querySelectorAll('.swap-order').forEach(b => b.addEventListener('click', () => {
+        state.splits[b.dataset.swapKey] = { firstId: b.dataset.nextFirst, splitMin: Number(b.dataset.splitM) };
+        save();
+        renderMine();
+      }));
+      mineEl.querySelectorAll('[data-split-range]').forEach(inp => inp.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        state.splits[inp.dataset.splitRange] = { firstId: inp.dataset.first, splitMin: v };
+        save();
+        const box = inp.closest('.clash-box');
+        const lbl = box.querySelector('.split-val');
+        if (lbl) lbl.textContent = fmt(v);
+      }));
+    }
+
+    // =========================================================================
+    // 5. TAB 3: VIBRANT BRISBANE SHOWGROUNDS MAP
+    // =========================================================================
+    function renderMap() {
+      const bne = nowBrisbane();
+      const sel = STAGES.find(s => s.id === state.mapStage) || STAGES[0];
+      const svg = document.getElementById('venue-svg');
+
+      const lines = STAGES.filter(s => s.id !== sel.id).map(o => {
+        const w = walkMin(sel.id, o.id);
+        const mx = (sel.x + o.x) / 2;
+        const my = (sel.y + o.y) / 2;
+        return `
+          <line x1="${sel.x}" y1="${sel.y}" x2="${o.x}" y2="${o.y}" stroke="${sel.hex}" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 4" />
+          <rect x="${mx - 15}" y="${my - 9}" width="30" height="18" rx="9" fill="#06071c" stroke="${sel.hex}" stroke-width="1.2" />
+          <text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="12" font-weight="900" fill="#ffe84d">${w}m</text>
+        `;
+      }).join('');
+
+      const nodes = STAGES.map(s => {
+        const playing = bne.isFestDay ? ACTS.find(a => a.stage === s.id && toMin(a.start) <= bne.mins && bne.mins < toMin(a.end)) : null;
+        const isSel = s.id === sel.id;
+        return `
+          <g data-ms="${s.id}" class="ms-node cursor-pointer">
+            ${isSel ? `<circle cx="${s.x}" cy="${s.y}" r="25" fill="${s.hex}" class="stage-pulse" />` : ''}
+            <circle cx="${s.x}" cy="${s.y}" r="${isSel ? 24 : 20}" fill="${s.hex}" stroke="${isSel ? '#ffffff' : '#06071c'}" stroke-width="${isSel ? 3 : 2}" />
+            <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="13" font-weight="900" fill="${s.text}">S${s.id}</text>
+            <text x="${s.x}" y="${s.y + 37}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${playing ? playing.name.slice(0, 14) : s.area}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="gtfArenaGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe84d" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ee4d9b" stop-opacity="0.22" />
+          </linearGradient>
+        </defs>
+        <rect x="8" y="8" width="364" height="244" rx="18" fill="#06071c" stroke="rgba(238,77,155,0.35)" stroke-width="1.5" />
+        <rect x="28" y="28" width="192" height="92" rx="14" fill="url(#gtfArenaGrad)" stroke="#ffe84d" stroke-opacity="0.45" stroke-dasharray="3 3" />
+        <text x="40" y="45" font-size="12" font-weight="900" fill="#ffe84d">MAIN ARENA</text>
+        <rect x="34" y="168" width="88" height="30" rx="10" fill="#5e348d" stroke="#ee4d9b" stroke-width="1.5" />
+        <text x="78" y="187" text-anchor="middle" font-size="12" font-weight="900" fill="#fff697">STAGE 666</text>
+        <text x="78" y="232" text-anchor="middle" font-size="12" font-weight="800" fill="#fdc964">▲ GREGORY TCE</text>
+        ${lines}
+        ${nodes}
+      `;
+
+      svg.querySelectorAll('.ms-node').forEach(g => g.addEventListener('click', () => {
+        state.mapStage = Number(g.dataset.ms);
+        renderMap();
+      }));
+
+      const stageActs = ACTS.filter(a => a.stage === sel.id).sort((a, b) => toMin(a.start) - toMin(b.start));
+      document.getElementById('map-stage-card').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="s-badge-${sel.id} px-2.5 py-0.5 rounded-full text-xs font-black">${sel.name.toUpperCase()}</span>
+            <span class="text-xs font-bold text-[#fff697]">${sel.area}</span>
+          </div>
+          <span class="text-xs font-mono text-[#dfe7f9]/70">${stageActs.length} SETS</span>
+        </div>
+        <div class="space-y-1.5">
+          ${stageActs.map(a => {
+            const p = state.prefs[a.id];
+            return `
+              <button data-band="${a.id}" class="map-band s-card-${sel.id} ${p === 'must' ? 'picked-must' : p === 'backup' ? 'picked-backup' : ''} w-full px-3 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-left">
+                <div class="gtf-display text-sm text-white truncate">${p === 'must' ? '★ ' : p === 'backup' ? '☆ ' : ''}${a.name}</div>
+                <span class="font-mono text-xs text-[#fff697] shrink-0">${a.start}–${a.end}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('.map-band').forEach(b => b.addEventListener('click', () => openBandSheet(b.dataset.band)));
+    }
+
+    // =========================================================================
+    // 6. BOTTOM SHEETS
+    // =========================================================================
+    function openBandSheet(id) {
+      const a = ACTS.find(x => x.id === id);
+      if (!a) return;
+      state.sheetId = id;
+
+      const s = STAGES[a.stage - 1];
+      const sp = document.getElementById('bs-stage');
+      sp.textContent = `${s.name.toUpperCase()} • ${s.area.toUpperCase()}`;
+      sp.className = `px-2.5 py-0.5 rounded-full text-xs font-black s-badge-${a.stage}`;
+
+      const tp = document.getElementById('bs-tag');
+      tp.textContent = a.tag;
+      tp.classList.toggle('hidden', !a.tag);
+
+      document.getElementById('bs-name').textContent = a.name;
+      document.getElementById('bs-time').textContent = `${a.start} – ${a.end} AEST (${toMin(a.end) - toMin(a.start)} MINS)`;
+
+      const cur = state.prefs[id] || 'none';
+      document.querySelectorAll('.bs-pref').forEach(btn => {
+        const active = btn.dataset.set === cur;
+        let cls = 'bs-pref h-12 rounded-xl text-xs font-black transition-all ';
+        if (active && btn.dataset.set === 'must') cls += 'bg-[#ffe84d] text-[#06071c]';
+        else if (active && btn.dataset.set === 'backup') cls += 'bg-[#ee4d9b] text-white';
+        else if (active) cls += 'bg-[#184e6a] text-white';
+        else cls += 'bg-[#06071c] text-[#dfe7f9]/80 border border-white/15';
+        btn.className = cls;
+      });
+
+      const alts = ACTS.filter(o => o.id !== a.id && overlaps(a, o));
+      const altsEl = document.getElementById('bs-alts');
+      if (alts.length === 0) {
+        altsEl.innerHTML = `<div class="p-3 rounded-xl bg-[#184e6a]/45 border border-[#38bdf8]/35 text-xs font-bold text-[#fff697]">✓ Clear slot — no other bands clash!</div>`;
+      } else {
+        altsEl.innerHTML = alts.map(o => {
+          const p = state.prefs[o.id] || 'none';
+          const w = walkMin(a.stage, o.stage);
+          return `
+            <div class="s-card-${o.stage} p-2.5 rounded-xl border flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="s-badge-${o.stage} px-1.5 py-0.5 rounded text-[10px] font-black leading-none">S${o.stage}</span>
+                  <span class="font-mono text-xs text-[#fff697]">${o.start}–${o.end} • ${w}m walk</span>
+                </div>
+                <div class="gtf-display text-sm text-white truncate mt-1">${o.name}</div>
+              </div>
+              <button data-alt-id="${o.id}" class="alt-btn shrink-0 h-9 px-3 rounded-lg text-xs font-black ${
+                p === 'must' ? 'bg-[#ffe84d] text-[#06071c]'
+                : p === 'backup' ? 'bg-[#ee4d9b] text-white'
+                : 'bg-[#06071c] text-white border border-white/20'
+              }">${p === 'must' ? '★ MUST' : p === 'backup' ? '☆ ALT' : '+ ALT'}</button>
+            </div>
+          `;
+        }).join('');
+
+        altsEl.querySelectorAll('.alt-btn').forEach(b => b.addEventListener('click', () => {
+          const cid = b.dataset.altId;
+          const cp = state.prefs[cid] || 'none';
+          setPref(cid, cp === 'none' ? 'backup' : cp === 'backup' ? 'must' : 'none');
+          openBandSheet(id);
+        }));
+      }
+
+      document.getElementById('band-sheet').classList.remove('hidden');
+    }
+
+    function openMenuSheet() {
+      const lines = ['GOOD THINGS BRISBANE 2026 (SUN 6 DEC)', ''];
+      myActs().forEach(a => lines.push(`${a.start}–${a.end} | S${a.stage} | ${state.prefs[a.id] === 'must' ? '★' : '☆'} ${a.name}`));
+      document.getElementById('export-box').value = lines.length > 2 ? lines.join('\n') : 'No bands starred yet.';
+      document.getElementById('menu-sheet').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. RENDER & WIRING
+    // =========================================================================
+    function renderChrome() {
+      document.getElementById('live-clock').textContent = nowBrisbane().str;
+
+      const picks = myActs().length;
+      const cCount = clashPairs().length;
+      const badge = document.getElementById('mine-badge');
+      if (cCount > 0) {
+        badge.textContent = `${cCount}!`;
+        badge.className = 'absolute -top-1.5 -right-3.5 px-1.5 rounded-full bg-[#f15652] text-white text-[10px] font-black leading-tight';
+      } else if (picks > 0) {
+        badge.textContent = picks;
+        badge.className = 'absolute -top-1.5 -right-3.5 px-1.5 rounded-full bg-[#ee4d9b] text-white text-[10px] font-black leading-tight';
+      } else {
+        badge.className = 'hidden';
+      }
+
+      ['times', 'mine', 'map'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', state.tab !== t);
+      });
+
+      document.querySelectorAll('.bnav-btn').forEach(b => {
+        const active = b.dataset.tab === state.tab;
+        b.className = `bnav-btn flex flex-col items-center justify-center gap-1 py-2 text-xs font-black transition-colors relative ${
+          active ? 'text-[#ffe84d]' : 'text-[#dfe7f9]/55'
+        }`;
+      });
+    }
+
+    function render() {
+      renderChrome();
+      if (state.tab === 'times') renderTimes();
+      if (state.tab === 'mine') renderMine();
+      if (state.tab === 'map') renderMap();
+    }
+
+    document.querySelectorAll('.bnav-btn').forEach(b => b.addEventListener('click', () => {
+      state.tab = b.dataset.tab;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+
+    document.querySelectorAll('.sf-btn').forEach(b => b.addEventListener('click', () => {
+      state.stageFilter = b.dataset.sf;
+      renderTimes();
+    }));
+
+    document.getElementById('search-btn').addEventListener('click', () => {
+      const sd = document.getElementById('search-drawer');
+      sd.classList.toggle('hidden');
+      if (!sd.classList.contains('hidden')) {
+        state.tab = 'times';
+        render();
+        document.getElementById('search-input').focus();
+      }
+    });
+    document.getElementById('search-input').addEventListener('input', (e) => { state.search = e.target.value; renderTimes(); });
+    document.getElementById('search-clear').addEventListener('click', () => {
+      document.getElementById('search-drawer').classList.add('hidden');
+    });
+
+    const closeBand = () => document.getElementById('band-sheet').classList.add('hidden');
+    document.getElementById('bs-close').addEventListener('click', closeBand);
+    document.getElementById('band-sheet-bg').addEventListener('click', closeBand);
+    document.querySelectorAll('.bs-pref').forEach(b => b.addEventListener('click', () => {
+      if (!state.sheetId) return;
+      setPref(state.sheetId, b.dataset.set);
+      openBandSheet(state.sheetId);
+    }));
+
+    const closeMenu = () => document.getElementById('menu-sheet').classList.add('hidden');
+    document.getElementById('menu-btn').addEventListener('click', openMenuSheet);
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    document.getElementById('menu-sheet-bg').addEventListener('click', closeMenu);
+    document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.preset;
+      state.prefs = k === 'clear' ? {} : { ...PRESETS[k] };
+      state.splits = {};
+      save();
+      render();
+      openMenuSheet();
+    }));
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const box = document.getElementById('export-box');
+      box.select();
+      navigator.clipboard?.writeText(box.value);
+      const b = document.getElementById('copy-btn');
+      b.textContent = 'COPIED!';
+      setTimeout(() => { b.textContent = 'COPY'; }, 1400);
+    });
+
+    render();
+    setInterval(render, 30000);
+  </script>
+</body>
+</html>
